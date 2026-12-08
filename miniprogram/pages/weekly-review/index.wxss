@@ -1,0 +1,18 @@
+.week-page { padding-bottom: calc(42rpx + env(safe-area-inset-bottom)); }
+.week-cover { padding: 30rpx 34rpx 24rpx; border-radius: 30rpx; color: #f7f7ee; }
+.week-caption { display: block; color: #dce7d3; font-size: 23rpx; }
+.week-range { display: block; margin-top: 5rpx; font-size: 32rpx; font-weight: 600; }
+.week-reminders { min-height: 56rpx; margin-top: 12rpx; color: #e4eddd; font-size: 23rpx; }
+.week-write { margin-top: 20rpx; }
+.week-card { margin-bottom: 15rpx; padding: 21rpx 26rpx; }
+.week-card-header, .week-row { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; }
+.week-card-header { font-size: 27rpx; font-weight: 600; }
+.week-count, .week-date, .week-empty { color: var(--muted); font-size: 22rpx; font-weight: 400; }
+.week-date { flex: none; }
+.week-row { min-height: 60rpx; padding: 12rpx 0; font-size: 24rpx; }
+.week-row + .week-row { border-top: 1px solid #eceee5; }
+.week-row-title { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: left; }
+.week-list, .week-empty { margin-top: 9rpx; }
+.week-empty { display: block; }
+.week-journals { padding-top: 4rpx; padding-bottom: 4rpx; }
+.journal-link { width: 100%; min-height: 76rpx; }

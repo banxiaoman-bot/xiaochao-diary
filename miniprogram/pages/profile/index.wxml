@@ -1,0 +1,60 @@
+<page-meta page-style="{{activeSheet ? 'overflow: hidden' : ''}}"/>
+<brand-header class="tab-brand"/>
+<view class="container tab-page">
+  <view class="profile-heading">
+    <button class="avatar" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar" aria-label="选择头像">
+      <image wx:if="{{avatarUrl}}" class="avatar-image" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError"/>
+      <image wx:else class="avatar-default" src="/assets/icons/user.png" mode="aspectFit"/>
+      <image class="avatar-leaf" src="/assets/icons/leaf.png" mode="aspectFit"/>
+    </button>
+    <view class="profile-copy" bindtap="editNickname">
+      <view class="profile-name-row">
+        <text class="profile-name">{{nickname || '我的小抄'}}</text>
+        <text class="profile-edit-tag">改称呼</text>
+      </view>
+      <text class="page-subtitle">轻点头像或称呼可修改，过好每一天。</text>
+    </view>
+    <button class="settings-button" bindtap="openPreferences" aria-label="偏好设置"><image class="settings-icon" src="/assets/icons/settings.png" mode="aspectFit"/></button>
+  </view>
+
+  <view class="profile-stats card">
+    <view><text class="stat-number">{{daysRecorded}}</text><text class="stat-label">坚持记录</text></view>
+    <view><text class="stat-number">{{entryCount}}</text><text class="stat-label">生活片段</text></view>
+    <view><text class="stat-number">{{donePercent}}<text class="percent">%</text></text><text class="stat-label">计划完成</text></view>
+  </view>
+
+  <view class="review-card paper-texture">
+    <text class="review-eyebrow">MONTHLY REVIEW</text>
+    <text class="review-title">{{monthLabel}}的小小足迹</text>
+    <text class="review-copy">你已经记录了 {{monthEntries}} 个日常，完成了 {{monthDone}} 件小事。</text>
+    <text class="review-copy">平静的日子里，也藏着了不起的坚持。</text>
+    <button class="review-link" bindtap="openReview">看看本月回顾　→</button>
+    <image class="review-leaf" src="/assets/icons/leaf.png" mode="aspectFit"/>
+  </view>
+
+  <view id="preferences" class="settings-group">
+    <text class="settings-title">偏好设置</text>
+    <view class="settings-list">
+      <button bindtap="openReminders"><line-icon name="bell" tone="green"/><view class="settings-copy"><text>每周复盘</text><text>回看本周计划和日记</text></view><text class="chevron">›</text></button>
+      <button bindtap="openEveningReview"><line-icon name="bell" tone="green"/><view class="settings-copy"><text>晚间复盘</text><text>回看今天，设置日历提醒</text></view><text class="chevron">›</text></button>
+      <button bindtap="openVoice"><line-icon name="mic" tone="orange"/><view class="settings-copy"><text>语音记录</text><text>查看语音记录面板</text></view><text class="chevron">›</text></button>
+    </view>
+  </view>
+  <view class="settings-group">
+    <text class="settings-title">我的记录</text>
+    <view class="settings-list">
+      <button bindtap="openDraft"><line-icon name="draft" tone="orange"/><view class="settings-copy"><text>草稿箱</text><text>{{draftCount ? draftCount + ' 篇未完成的日记' : '暂时没有未完成的日记'}}</text></view><text class="chevron">›</text></button>
+      <button bindtap="openPlans"><line-icon name="plans" tone="green"/><view class="settings-copy"><text>全部计划</text><text>查看待办、已完成和已跳过</text></view><text class="chevron">›</text></button>
+      <button bindtap="openRecycleBin"><line-icon name="recycle" tone="beige"/><view class="settings-copy"><text>回收站</text><text>删除的内容保留 30 天</text></view><text class="chevron">›</text></button>
+    </view>
+  </view>
+  <view class="settings-group">
+    <text class="settings-title">安全与数据</text>
+    <view class="settings-list">
+      <button bindtap="showPrivacy"><line-icon name="privacy" tone="sage"/><view class="settings-copy"><text>隐私保护</text><text>默认私密，分享由你决定</text></view><text class="chevron">›</text></button>
+      <button bindtap="openCloudBackup"><line-icon name="cloud" tone="green"/><view class="settings-copy"><text>云端备份</text><text>备份与恢复日记、计划和照片</text></view><text class="chevron">›</text></button>
+    </view>
+  </view>
+</view>
+<note-editor wx:if="{{activeSheet === 'editor'}}" id="note-editor" entry-id="{{editorId}}" bind:close="closeSheet"/>
+<voice-sheet wx:elif="{{activeSheet === 'voice'}}" bind:close="closeSheet"/>

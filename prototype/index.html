@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>小抄日记 · 把日子过成喜欢的样子</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 5.5v14A1.5 1.5 0 0 0 5.5 21H20M8 7h8M8 11h5"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+      <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 3 4 3 4-3 4-3M9 9h.01M15 9h.01"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.6 13.7 20.5a2 2 0 0 1-2.8 0l-7.4-7.4V3h10.1l7 7.8a2 2 0 0 1 0 2.8Z"/><circle cx="8" cy="8" r="1"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5ZM19 17l.7 2.3L22 20l-2.3.7L19 23l-.7-2.3L16 20l2.3-.7Z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C12 3 5 5 5 13c0 4 3 7 7 7 8 0 8-9 8-17Z"/><path d="M3 21c3-7 7-10 13-14"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="preview-shell">
+    <aside class="preview-intro">
+      <a class="brand" href="#" aria-label="小抄日记首页">
+        <span class="brand-mark"><svg><use href="#i-leaf"/></svg></span>
+        <span><strong>小抄日记</strong><small>把日子过成喜欢的样子</small></span>
+      </a>
+      <div class="intro-copy">
+        <span class="eyebrow">YOUR LITTLE EVERYDAY</span>
+        <h1>认真生活，<br>也记得<span>犒赏自己。</span></h1>
+        <p>记下油盐酱醋茶，安排每一个小计划。<br>那些平凡的小事，都值得被好好收藏。</p>
+        <div class="privacy-note"><svg><use href="#i-lock"/></svg>默认私密，只写给自己看</div>
+      </div>
+      <div class="preview-hint"><span></span> 可交互高保真原型 <b>V1.0</b></div>
+    </aside>
+
+    <main class="device-area">
+      <div class="device">
+        <div class="status-bar"><span id="status-time">16:33</span><div class="status-icons"><span>● ● ●</span><span class="battery">▰</span></div></div>
+        <div class="app-header">
+          <div class="mini-brand"><span class="mini-logo"><svg><use href="#i-leaf"/></svg></span><span>小抄日记</span></div>
+          <button class="capsule" aria-label="小程序菜单"><svg><use href="#i-more"/></svg><i></i><span>◉</span></button>
+        </div>
+
+        <div class="app-content" id="app-content">
+          <section class="page active" id="page-today" aria-label="今日">
+            <header class="today-heading">
+              <div><p class="date-line">12月5日 · 星期六 <span>晴 18°</span></p><h2>下午好，小满 <span>👋</span></h2><p class="gentle-copy">不着急，一件事一件事来。</p></div>
+              <button class="avatar" data-nav="profile" aria-label="个人中心">满</button>
+            </header>
+
+            <section class="progress-card paper-texture">
+              <div class="progress-top"><div><span class="section-kicker">TODAY'S LITTLE WINS</span><h3>今天也在认真生活</h3></div><div class="progress-number"><strong id="done-count">2</strong><span>/ <b id="total-count">5</b></span></div></div>
+              <div class="progress-track"><span id="progress-fill" style="width:40%"></span></div>
+              <p id="progress-message">已经完成两件小事啦，继续加油 ☀️</p>
+              <svg class="card-leaf"><use href="#i-leaf"/></svg>
+            </section>
+
+            <section class="today-tasks">
+              <div class="section-heading"><h3>今天要做 <span id="task-count-label">5</span></h3><button class="text-button" data-action="add-task"><svg><use href="#i-plus"/></svg>添加</button></div>
+              <div class="task-list" id="today-task-list"></div>
+              <button class="view-all" data-nav="journal">在日记里回顾今天 <svg><use href="#i-arrow"/></svg></button>
+            </section>
+
+            <section class="memory-section">
+              <div class="section-heading"><h3>今日小记</h3><button class="text-button" data-action="write-entry">写下来 <svg><use href="#i-arrow"/></svg></button></div>
+              <article class="entry-card">
+                <div class="entry-card-top"><span class="mood-pill">😊 平静又满足</span><time>12:20</time></div>
+                <h4>午饭后的十分钟</h4>
+                <p>阳光落在窗台上，给自己冲了一杯热茶。上午的周报写完了，终于可以慢一点……</p>
+                <div class="entry-footer"><span><svg><use href="#i-tag"/></svg>工作 · 日常</span><svg class="small-lock"><use href="#i-lock"/></svg></div>
+              </article>
+            </section>
+
+            <section class="voice-entry" data-action="voice" role="button" tabindex="0">
+              <span class="voice-icon"><svg><use href="#i-mic"/></svg></span>
+              <div><strong>说一句，也是一种记录</strong><p>长按说话，小抄帮你整理成日记和计划</p></div>
+              <svg class="voice-arrow"><use href="#i-chevron"/></svg>
+            </section>
+          </section>
+
+          <section class="page" id="page-journal" aria-label="日记">
+            <header class="simple-heading"><div><span class="eyebrow">MY LITTLE STORIES</span><h2>我的日记</h2><p>每一个普通的日子，都闪着光。</p></div><button class="round-button" data-action="write-entry" aria-label="写日记"><svg><use href="#i-plus"/></svg></button></header>
+            <div class="journal-stats"><span>认真记录了 <strong>28</strong> 天</span><span>收藏了 <strong>46</strong> 个瞬间</span></div>
+            <div class="view-switch"><button class="active" data-view="timeline">时间线</button><button data-view="calendar">日历</button><button class="search-button" data-action="search" aria-label="搜索日记"><svg><use href="#i-search"/></svg></button></div>
+            <div class="visibility-filter" aria-label="日记可见范围"><button class="active" data-filter="all">全部</button><button data-filter="private">仅自己</button><button data-filter="shared">已分享</button><span id="journal-filter-count">3 篇</span></div>
+            <div id="timeline-view">
+              <div class="month-divider"><strong>十二月</strong><span>2026</span><i></i></div>
+              <div class="timeline-entry current-entry" data-visibility="private">
+                <div class="timeline-date"><strong>05</strong><span>周六</span></div>
+                <article class="journal-card"><button class="entry-detail-button" data-entry="5" aria-label="查看午饭后的十分钟"><div class="journal-card-meta"><span>😊 平静又满足</span><time>12:20</time></div><h3>午饭后的十分钟</h3><p>阳光落在窗台上，给自己冲了一杯热茶。上午的周报写完了，终于可以慢一点……</p></button><div class="journal-tags"># 工作 <span># 日常</span><button class="entry-visibility" data-entry="5" aria-label="管理可见范围"><svg><use href="#i-lock"/></svg><span>仅自己</span></button></div></article>
+              </div>
+              <div class="timeline-entry" data-visibility="shared">
+                <div class="timeline-date"><strong>03</strong><span>周四</span></div>
+                <article class="journal-card shared-entry"><button class="entry-detail-button" data-entry="3" aria-label="查看冬天的第一锅汤"><div class="journal-card-meta"><span>🥰 小小的幸福</span><time>20:45</time></div><h3>冬天的第一锅汤</h3><p>下班去买了玉米和排骨，厨房里暖暖的。原来幸福就是一碗热汤的味道。</p><div class="food-photo"><span>🌽</span><span>🥕</span><span>🍲</span><small>好好吃饭，好好生活</small></div></button><div class="journal-tags"># 柴米油盐 <button class="entry-visibility shared" data-entry="3" aria-label="管理已分享范围"><svg><use href="#i-users"/></svg><span>分享给 2 人</span></button></div></article>
+              </div>
+              <div class="timeline-entry" data-visibility="private">
+                <div class="timeline-date"><strong>01</strong><span>周二</span></div>
+                <article class="journal-card"><button class="entry-detail-button" data-entry="1" aria-label="查看给十二月的小目标"><div class="journal-card-meta"><span>🌱 有点期待</span><time>22:10</time></div><h3>给十二月的小目标</h3><p>早睡一点点，多走一点点。不用特别厉害，只要比昨天更喜欢自己。</p></button><div class="journal-tags"># 计划 <span># 成长</span><button class="entry-visibility" data-entry="1" aria-label="管理可见范围"><svg><use href="#i-lock"/></svg><span>仅自己</span></button></div></article>
+              </div>
+              <p class="empty-filter hidden" id="empty-filter">这里还没有日记，换个范围看看吧。</p>
+            </div>
+            <div id="calendar-view" class="hidden">
+              <div class="calendar-card"><div class="calendar-title"><button aria-label="上个月">‹</button><strong>2026年 12月</strong><button aria-label="下个月">›</button></div><div class="weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div class="calendar-grid" id="calendar-grid"></div><div class="calendar-legend"><span><i></i>有日记</span><span><i></i>今天</span></div></div>
+              <div class="calendar-note"><svg><use href="#i-sparkle"/></svg><div><strong>12月已经留下 3 篇小记</strong><p>每一天都值得，不必等特别的时刻。</p></div></div>
+            </div>
+          </section>
+
+          <section class="page" id="page-profile" aria-label="我的">
+            <header class="profile-heading"><div class="large-avatar">满<span>🌱</span></div><div><h2>小满</h2><p>把普通的日子，过得有滋有味。</p></div><button class="icon-button" aria-label="设置"><svg><use href="#i-settings"/></svg></button></header>
+            <div class="profile-stats"><div><strong>28</strong><span>坚持记录</span></div><i></i><div><strong>46</strong><span>生活片段</span></div><i></i><div><strong>76<small>%</small></strong><span>计划完成</span></div></div>
+            <section class="review-card paper-texture"><span class="section-kicker">DECEMBER REVIEW</span><h3>十二月的小小足迹</h3><p>你已经记录了 3 个日常，完成了 12 件小事。<br>平静的日子里，也藏着了不起的坚持。</p><button>看看本月回顾 <svg><use href="#i-arrow"/></svg></button><span class="review-deco">🌿</span></section>
+            <div class="settings-group"><h3>偏好设置</h3><button class="setting-row" data-action="reminder"><span class="setting-icon green"><svg><use href="#i-bell"/></svg></span><span><strong>提醒与复盘</strong><small>晚间复盘 21:00</small></span><svg class="chevron"><use href="#i-chevron"/></svg></button><button class="setting-row" data-action="voice"><span class="setting-icon orange"><svg><use href="#i-mic"/></svg></span><span><strong>语音记录</strong><small>识别后删除原音</small></span><svg class="chevron"><use href="#i-chevron"/></svg></button></div>
+            <div class="settings-group"><h3>我的记录</h3><button class="setting-row" data-action="drafts"><span class="setting-icon orange"><svg><use href="#i-book"/></svg></span><span><strong>草稿箱</strong><small id="draft-profile-status">暂时没有未完成的日记</small></span><svg class="chevron"><use href="#i-chevron"/></svg></button></div>
+            <div class="settings-group"><h3>安全与数据</h3><button class="setting-row" data-action="privacy"><span class="setting-icon sage"><svg><use href="#i-shield"/></svg></span><span><strong>隐私保护</strong><small>所有内容默认仅自己可见</small></span><svg class="chevron"><use href="#i-chevron"/></svg></button><button class="setting-row"><span class="setting-icon beige"><svg><use href="#i-book"/></svg></span><span><strong>数据管理</strong><small>导出、备份与删除</small></span><svg class="chevron"><use href="#i-chevron"/></svg></button></div>
+            <p class="profile-footer">日子很长，小抄陪你慢慢记。</p>
+          </section>
+        </div>
+
+        <nav class="bottom-nav" aria-label="主导航">
+          <button class="nav-item active" data-nav="today"><span><svg><use href="#i-home"/></svg></span>今日</button>
+          <button class="nav-item" data-nav="journal"><span><svg><use href="#i-book"/></svg></span>日记</button>
+          <button class="nav-write" data-action="write-entry" aria-label="写一篇日记"><span><svg><use href="#i-plus"/></svg></span></button>
+          <button class="nav-item" data-action="voice"><span><svg><use href="#i-mic"/></svg></span>语音</button>
+          <button class="nav-item" data-nav="profile"><span><svg><use href="#i-user"/></svg></span>我的</button>
+        </nav>
+      </div>
+      <p class="device-caption"><span></span> 点击界面，体验记录与计划</p>
+    </main>
+
+    <aside class="design-notes">
+      <span class="notes-label">DESIGN NOTES</span>
+      <div><i class="color-dot sage-dot"></i><p><strong>自然、温暖、不打扰</strong><span>米白纸张 × 鼠尾草绿</span></p></div>
+      <div><span class="note-number">01</span><p><strong>先计划，再记录</strong><span>今天做什么，一眼就知道</span></p></div>
+      <div><span class="note-number">02</span><p><strong>让记录毫无负担</strong><span>说出来，也能整理好</span></p></div>
+      <div><span class="note-number">03</span><p><strong>把隐私放在心里</strong><span>默认私密，分享由你决定</span></p></div>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal-sheet" id="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title"></section>
+  </div>
+  <div class="toast" id="toast" role="status"><svg><use href="#i-check"/></svg><span></span></div>
+  <script src="app.js"></script>
+</body>
+</html>

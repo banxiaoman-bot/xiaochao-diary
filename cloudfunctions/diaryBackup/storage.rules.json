@@ -1,0 +1,4 @@
+{
+  "read": "auth != null && auth.openid != null && resource.openid == auth.openid && resource.path.startsWith('diary-backup/' + auth.openid + '/')",
+  "write": "auth != null && auth.openid != null && resource.openid == auth.openid && resource.path.startsWith('diary-backup/' + auth.openid + '/')"
+}

@@ -1,0 +1,9 @@
+page { height: 100%; background: #f8f8f3; color: #28382d; }
+.screen { height: 100vh; }
+.layout { padding: 34rpx 38rpx calc(44rpx + env(safe-area-inset-bottom)); }
+.notice { display: block; margin: 10rpx 0; color: #586756; font-size: 26rpx; line-height: 1.6; }
+.paper { padding: 28rpx; border-radius: 24rpx; background: #fff; border: 2rpx solid #e6e9df; }
+.stamp { color: #677565; font-size: 24rpx; }
+.title { display: block; margin: 10rpx 0 20rpx; font-size: 38rpx; font-weight: 600; }
+.body { display: block; white-space: pre-wrap; word-break: break-all; font-size: 29rpx; line-height: 1.7; }
+.secondary { margin: 20rpx 0 0; padding: 20rpx; border-radius: 22rpx; font-size: 28rpx; line-height: 1.4; background: #eaf0e5; color: #385341; }

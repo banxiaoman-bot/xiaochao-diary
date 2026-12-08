@@ -1,0 +1,6 @@
+<view class="brand-header" style="padding-top: {{top}}px">
+  <view class="brand-row" style="height: {{height}}px">
+    <view class="brand-mark"><image class="brand-image" src="/assets/icons/leaf.png" mode="aspectFit"/></view>
+    <text>小抄日记</text>
+  </view>
+</view>

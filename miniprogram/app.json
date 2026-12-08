@@ -1,0 +1,62 @@
+{
+  "pages": [
+    "pages/today/index",
+    "pages/journal/index",
+    "pages/profile/index",
+    "pages/weekly-review/index",
+    "pages/evening-review/index",
+    "pages/drafts/index",
+    "pages/editor/index",
+    "pages/diary-share/index",
+    "pages/shared-diary/index",
+    "pages/plans/index",
+    "pages/recycle-bin/index",
+    "pages/cloud-backup/index"
+  ],
+  "subPackages": [
+    {
+      "root": "share-chat",
+      "pages": ["card/index"],
+      "independent": true,
+      "componentFramework": "glass-easel",
+      "renderer": "skyline"
+    }
+  ],
+  "chatTools": [
+    { "root": "share-chat", "entryPagePath": "card/index", "desc": "查看在当前微信会话中收到的日记" }
+  ],
+  "window": {
+    "navigationBarTitleText": "小抄日记",
+    "navigationBarBackgroundColor": "#f8f8f3",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f8f8f3",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#92998a",
+    "selectedColor": "#536e54",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/today/index",
+        "text": "今日"
+      },
+      {
+        "pagePath": "pages/journal/index",
+        "text": "日记"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ],
+    "custom": true
+  },
+  "requiredPrivateInfos": [],
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json",
+  "usingComponents": {
+    "line-icon": "/components/line-icon/index"
+  }
+}

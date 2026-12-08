@@ -1,0 +1,88 @@
+{
+  "description": "小抄日记微信小程序",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "libVersion": "3.12.2",
+  "projectname": "xiaochao-diary",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": true,
+    "ignoreUploadUnusedFiles": true,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": [
+      "typescript"
+    ],
+    "condition": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "cloudfunctionRoot": "cloudfunctions/",
+  "srcMiniprogramRoot": "miniprogram/",
+  "miniprogramRoot": "miniprogram/",
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [
+      {
+        "value": ".svg",
+        "type": "suffix"
+      }
+    ],
+    "include": [
+      {
+        "value": "assets/diary-share-cover.jpg",
+        "type": "file"
+      },
+      {
+        "value": "assets/icons/home.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/icons/user.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/icons/bell.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/icons/draft.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/icons/plans.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/icons/recycle.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/icons/privacy.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/icons/cloud.png",
+        "type": "file"
+      },
+      {
+        "value": "assets/icons/book.png",
+        "type": "file"
+      }
+    ]
+  },
+  "editorSetting": {}
+}

@@ -1,0 +1,18 @@
+.backup-status {
+  display: flex;
+  align-items: flex-start;
+  padding: 32rpx;
+  margin: 37rpx 0 28rpx;
+}
+.backup-summary { flex: 1; min-width: 0; margin-left: 21rpx; }
+.backup-heading { display: block; font-size: 28rpx; font-weight: 600; }
+.backup-detail { display: block; color: var(--muted); font-size: 23rpx; margin-top: 8rpx; }
+.automatic-backup { padding: 26rpx 30rpx; }
+.automatic-row { display: flex; align-items: center; justify-content: space-between; }
+.automatic-copy { flex: 1; min-width: 0; margin-right: 24rpx; }
+.backup-button { margin-top: 27rpx; }
+.restore-button { margin-top: 15rpx; background: #eaf0e3; }
+.backup-button[disabled], .restore-button[disabled] { background: #e8ebe4; color: #677762; }
+.backup-feedback, .backup-note { display: block; margin-top: 24rpx; font-size: 23rpx; line-height: 1.65; color: var(--muted); }
+.backup-feedback { color: var(--green); }
+.retry-button { padding: 8rpx 0; }

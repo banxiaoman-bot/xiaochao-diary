@@ -1,0 +1,21 @@
+.brand-header { background: #f8f8f3; }
+.brand-row {
+  display: flex;
+  align-items: center;
+  padding: 0 46rpx;
+  color: #2c372e;
+  font-size: 25rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+.brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50rpx;
+  height: 50rpx;
+  margin-right: 13rpx;
+  border-radius: 15rpx;
+  background: #e6eddc;
+}
+.brand-image { width: 42rpx; height: 42rpx; }

@@ -1,0 +1,11 @@
+{
+  "diaryBackups": {
+    "description": "私人云端备份与分片记录；仅由 diaryBackup 按当前用户读写（建议建立 owner、backupId、partIndex 联合索引，默认禁止客户端直连）"
+  },
+  "diaryShares": {
+    "description": "日记分享卡片与分片照片；仅由 diaryShare 服务端读写，默认禁止客户端直连"
+  },
+  "reminderAuthorizations": {
+    "description": "订阅授权与定时发送记录；仅由 reminderService 服务端读写（建议建立 status、dueAt 联合索引，默认禁止客户端直连）"
+  }
+}

@@ -1,0 +1,18 @@
+.draft-count { display: block; margin-bottom: 22rpx; }
+.draft-list { display: flex; flex-direction: column; gap: 18rpx; }
+.draft-card { display: flex; width: 100%; align-items: center; overflow: hidden; }
+.draft-main { flex: 1; min-width: 0; display: flex; align-items: center; text-align: left; padding: 24rpx 16rpx 24rpx 28rpx; }
+.draft-copy { flex: 1; min-width: 0; }
+.draft-title { display: block; overflow-wrap: break-word; font-size: 29rpx; font-weight: 600; }
+.draft-preview {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--ink);
+  margin-top: 7rpx;
+  font-size: 24rpx;
+}
+.draft-time { display: block; margin-top: 12rpx; color: var(--muted); font-size: 21rpx; }
+.draft-chevron { flex: none; margin-left: 18rpx; color: var(--muted); font-size: 36rpx; }
+.draft-delete { flex: none; padding: 24rpx 26rpx; border-left: 1px solid #eef0e8; color: #8c5d52; font-size: 23rpx; }

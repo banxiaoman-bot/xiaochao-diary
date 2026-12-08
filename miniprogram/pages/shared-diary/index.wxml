@@ -1,0 +1,37 @@
+<view class="shared-diary-page">
+  <view class="shared-brand">
+    <view class="shared-brand-icon"><image src="/assets/icons/leaf.png" mode="aspectFit"/></view>
+    <text>日记分享</text>
+  </view>
+  <view wx:if="{{loading || pending}}" class="shared-status card">
+    <text>{{pending ? '这篇日记正在准备，稍后就能查看。' : '正在打开日记…'}}</text>
+    <button wx:if="{{pending}}" class="secondary-button status-action" bindtap="loadDiary">刷新</button>
+  </view>
+  <view wx:elif="{{entry}}" class="shared-diary">
+    <view class="shared-diary-heading">
+      <text class="shared-diary-date">{{dateLabel}}</text>
+      <text class="shared-diary-title">{{entry.title || '无标题的小日记'}}</text>
+    </view>
+    <text wx:if="{{entry.content}}" class="shared-diary-body">{{entry.content}}</text>
+    <view wx:if="{{photos.length}}" class="shared-photos">
+      <view class="shared-photo-heading"><text>照片</text><text>{{photos.length}} 张</text></view>
+      <view class="shared-photo-grid {{photos.length === 1 ? 'single' : photos.length === 2 ? 'pair' : ''}}">
+        <button wx:for="{{photos}}" wx:key="*this" class="shared-photo" data-path="{{item}}" bindtap="previewPhoto" aria-label="查看第 {{index + 1}} 张照片">
+          <image src="{{item}}" mode="{{photos.length === 1 ? 'aspectFit' : 'aspectFill'}}"/>
+        </button>
+      </view>
+    </view>
+    <view wx:if="{{photoError}}" class="photo-error">
+      <text>{{photoError}}</text>
+      <button class="secondary-button status-action" bindtap="loadDiary">重试照片</button>
+    </view>
+  </view>
+  <view wx:else class="shared-status card">
+    <text>{{error}}</text>
+    <button wx:if="{{!unavailable}}" class="secondary-button status-action" bindtap="loadDiary">重试</button>
+  </view>
+  <view wx:if="{{!loading}}" class="shared-actions">
+    <button wx:if="{{canForward}}" class="primary-button" open-type="share">转发这篇日记</button>
+    <button class="secondary-button shared-home" bindtap="openDiaryApp">打开小抄日记</button>
+  </view>
+</view>

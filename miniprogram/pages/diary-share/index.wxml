@@ -1,0 +1,36 @@
+<view class="container diary-share-page">
+  <text class="page-title">分享日记</text>
+  <view wx:if="{{loading}}" class="empty-state card">正在读取分享状态…</view>
+  <view wx:elif="{{error}}" class="empty-state card">
+    <text>{{error}}</text>
+    <button class="secondary-button" bindtap="refreshShare">刷新状态</button>
+  </view>
+  <block wx:elif="{{share && share.active}}">
+    <view class="share-status card">
+      <text class="share-entry-title">{{title || '无标题的小日记'}}</text>
+      <text wx:if="{{share.audience === 'card'}}" class="share-help">拿到卡片的人都能查看和转发。卡片显示的是生成时的内容。</text>
+      <text wx:else class="share-help">这篇日记还有旧版受限分享。撤回后可生成新版卡片。</text>
+      <text wx:if="{{share.photoCount}}" class="share-help">卡片包含 {{share.photoCount}} 张照片。</text>
+    </view>
+    <button wx:if="{{share.audience === 'card'}}" class="primary-button share-main" open-type="share" disabled="{{busy}}">发送微信卡片</button>
+    <button class="secondary-button share-main danger" bindtap="revokeShare" disabled="{{busy}}">撤回分享</button>
+  </block>
+  <block wx:elif="{{share}}">
+    <view class="share-status card">
+      <text class="share-entry-title">{{title || '无标题的小日记'}}</text>
+      <text class="share-help">{{date}} · 文字预览</text>
+      <scroll-view scroll-y class="share-preview"><text>{{content}}</text></scroll-view>
+    </view>
+    <view wx:if="{{attachments.length}}" class="share-photos card">
+      <text class="share-entry-title">随卡片分享 {{attachments.length}} 张照片</text>
+      <view class="share-photo-grid">
+        <image wx:for="{{attachments}}" wx:key="id" src="{{item.filePath}}" mode="aspectFill"/>
+      </view>
+    </view>
+    <text class="share-help">拿到卡片的人都能打开和转发。</text>
+    <button class="primary-button share-main" bindtap="generateCard" disabled="{{busy}}">
+      {{busy ? '正在生成…' : '生成分享卡片'}}
+    </button>
+  </block>
+</view>
+<canvas type="2d" id="share-photo-canvas" class="share-photo-canvas"/>

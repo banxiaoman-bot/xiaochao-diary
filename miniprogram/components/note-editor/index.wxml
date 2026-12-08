@@ -1,0 +1,71 @@
+<view wx:if="{{!fullPage}}" class="sheet-mask" bindtap="close" catchtouchmove="stopScroll"></view>
+<view class="editor-sheet {{fullPage ? 'editor-page' : ''}}">
+  <view class="sheet-heading editor-heading">
+    <text class="sheet-title">{{editingSaved ? '编辑小日记' : '写一则小日记'}}</text>
+    <view class="editor-heading-actions">
+      <button wx:if="{{editingSaved}}" class="editor-text-action" hover-class="editor-text-pressed" open-type="{{sharePlan.link ? 'share' : ''}}" bindtap="retrySharePreparation" disabled="{{deleting || preparingShare}}">分享日记</button>
+      <button wx:else class="editor-text-action" hover-class="editor-text-pressed" bindtap="saveDraftManually">存草稿</button>
+      <button wx:if="{{!fullPage}}" class="sheet-close" bindtap="close" aria-label="关闭日记编辑器"><image class="close-icon" src="/assets/icons/close.png" mode="aspectFit"/></button>
+    </view>
+  </view>
+  <view wx:if="{{resumableDraft && !id}}" class="editor-draft-banner">
+    <text class="editor-draft-banner-text">有未完成草稿「{{resumableDraft.title}}」</text>
+    <button class="editor-draft-banner-action" bindtap="resumeDraft">继续写</button>
+    <button class="editor-draft-banner-close" bindtap="dismissDraftBanner" aria-label="忽略草稿提示">×</button>
+  </view>
+  <text wx:if="{{editingSaved && hasUnsavedChanges}}" class="editor-share-status">内容已修改，分享前请先保存修改，否则将发送旧版本。</text>
+  <text wx:elif="{{editingSaved && !preparingShare && shareHint}}" class="editor-share-status">{{shareHint}}</text>
+  <scroll-view scroll-y class="editor-scroll">
+    <view class="editor-content">
+      <view class="field">
+        <text class="field-label">标题 <text class="editor-field-hint">可选</text></text>
+        <input class="field-input editor-title-input" value="{{title}}" bindinput="onTitle" maxlength="{{40}}" placeholder="今天的小美好"/>
+      </view>
+      <view class="field content-field">
+        <view class="editor-field-head">
+          <text class="field-label">今天发生了什么？</text>
+          <button class="template-button" hover-class="editor-text-pressed" bindtap="chooseTemplate">使用快捷模板</button>
+        </view>
+        <textarea class="field-input content-input" value="{{content}}" bindinput="onContent" maxlength="{{content.length > 10000 ? -1 : 10000}}" cursor-spacing="{{18}}" fixed="{{!fullPage}}" placeholder="一顿热气腾腾的饭，一句想说的话……"/>
+      </view>
+
+      <view class="attachment-section">
+        <view class="attachment-heading">
+          <view class="field-label attachment-label">图片 <text class="editor-field-hint">{{attachments.length}} / 9</text></view>
+        </view>
+        <view class="image-grid">
+          <view wx:for="{{attachments}}" wx:key="id" class="image-item">
+            <image class="attachment-image" src="{{item.filePath}}" mode="aspectFill" data-path="{{item.filePath}}" bindtap="previewImage"/>
+            <button class="remove-image" data-id="{{item.id}}" bindtap="removeImage" aria-label="移除图片">×</button>
+            <view wx:if="{{attachments.length > 1}}" class="image-order">
+              <button class="image-move {{index === 0 ? 'image-move-unavailable' : ''}}" data-index="{{index}}" data-direction="-1" bindtap="moveImage" aria-label="向前移动图片" disabled="{{index === 0}}">←</button>
+              <text>{{index + 1}}</text>
+              <button class="image-move {{index === attachments.length - 1 ? 'image-move-unavailable' : ''}}" data-index="{{index}}" data-direction="1" bindtap="moveImage" aria-label="向后移动图片" disabled="{{index === attachments.length - 1}}">→</button>
+            </view>
+          </view>
+          <button wx:if="{{attachments.length < 9}}" class="image-add-tile" hover-class="image-add-tile-pressed" bindtap="chooseImages" aria-label="添加图片">
+            <image class="attachment-add-icon" src="/assets/icons/image.png" mode="aspectFit"/>
+            <text class="image-add-label">添加图片</text>
+          </button>
+        </view>
+      </view>
+      <view class="mood-section">
+        <text class="field-label">此刻的心情</text>
+        <view class="mood-options">
+          <button wx:for="{{moods}}" wx:key="value" class="mood-button {{item.value === mood ? 'selected' : ''}}" data-mood="{{item.value}}" bindtap="selectMood" aria-label="{{item.label}}">
+            <text class="mood-emoji">{{item.value}}</text>
+            <text class="mood-label">{{item.label}}</text>
+          </button>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+  <view class="editor-footer">
+    <text wx:if="{{!editingSaved}}" class="editor-draft-hint">{{draftHint}}</text>
+    <view class="editor-footer-actions">
+      <button wx:if="{{id}}" class="editor-delete" hover-class="editor-delete-pressed" bindtap="deleteEntry" disabled="{{deleting}}">移到回收站</button>
+      <button class="primary-button editor-save" bindtap="saveEntry" disabled="{{deleting}}">{{editingSaved ? '保存修改' : '珍藏这一刻'}}</button>
+    </view>
+  </view>
+</view>
+<canvas wx:if="{{editingSaved}}" type="2d" id="editor-share-canvas" class="editor-share-canvas"/>

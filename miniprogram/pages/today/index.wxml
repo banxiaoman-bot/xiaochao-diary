@@ -1,0 +1,97 @@
+<page-meta page-style="{{activeSheet ? 'overflow: hidden' : ''}}"/>
+<brand-header class="tab-brand"/>
+<view class="container tab-page">
+  <view class="today-top">
+    <view>
+      <text class="date-line">{{dateText}}</text>
+      <text class="greeting">{{nickname ? greeting + '，' + nickname : greeting}} <text class="wave">👋</text></text>
+      <text class="gentle">不着急，一件事一件事来。</text>
+    </view>
+    <button class="avatar" bindtap="openProfile" aria-label="打开我的页面">
+      <image wx:if="{{avatarUrl}}" class="avatar-image" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError"/>
+      <image wx:else class="avatar-default" src="/assets/icons/user.png" mode="aspectFit"/>
+    </button>
+  </view>
+
+  <view class="progress-card paper-texture">
+    <image class="progress-leaf" src="/assets/icons/leaf.png" mode="aspectFit"/>
+    <view class="progress-top">
+      <view>
+        <text class="progress-kicker">TODAY'S LITTLE WINS</text>
+        <text class="progress-title">今天也在认真生活</text>
+      </view>
+      <view class="progress-number">{{done}}<text>/ {{totalPlans}}</text></view>
+    </view>
+    <view class="progress-track"><view class="progress-fill" style="width: {{progress}}%"></view></view>
+    <text class="progress-message">{{progressMessage}}</text>
+  </view>
+
+  <block wx:for="{{planGroups}}" wx:for-item="group" wx:key="id">
+    <button wx:if="{{group.id === 'completed'}}" class="section-header plan-group-header completed-group-toggle"
+      bindtap="toggleCompletedPlans" aria-expanded="{{completedExpanded}}">
+      <view class="task-heading"><text class="section-title">{{group.title}}</text><text class="task-count">{{group.tasks.length}}</text></view>
+      <view class="completed-chevron {{completedExpanded ? 'expanded' : ''}}"></view>
+    </button>
+    <view wx:elif="{{group.id === 'today' || group.tasks.length}}" class="section-header plan-group-header {{group.id === 'overdue' ? 'overdue-group' : ''}}">
+      <view class="task-heading"><text class="section-title">{{group.title}}</text><text class="task-count">{{group.tasks.length}}</text></view>
+      <button wx:if="{{group.id === 'today'}}" class="text-action add-task" bindtap="addTask">
+        <image class="add-task-icon" src="/assets/icons/plus.png" mode="aspectFit"/>添加
+      </button>
+    </view>
+
+    <view wx:if="{{group.tasks.length && (group.id !== 'completed' || completedExpanded)}}" class="task-list">
+      <view wx:for="{{group.tasks}}" wx:key="id" class="task-item {{item.completed ? 'completed' : ''}}">
+        <button class="check-button" data-id="{{item.id}}" bindtap="toggleTask" disabled="{{movingTaskId === item.id || skippingTaskId === item.id}}" aria-label="{{item.completed ? '标为待完成' : '标为已完成'}}">{{item.completed ? '✓' : ''}}</button>
+        <view class="task-copy">
+          <text class="task-title">{{item.title}}</text>
+          <view class="task-meta"><view class="clock-icon"></view><text>{{item.displayDate}}</text><text wx:if="{{item.reminderLabel}}" class="task-reminder-tag">{{item.reminderLabel}}</text></view>
+          <button wx:if="{{item.canSkip}}" class="task-action" data-id="{{item.id}}" bindtap="skipTask">跳过本次</button>
+          <block wx:if="{{item.canMoveToToday}}">
+            <view wx:if="{{todayMoveTime && todayMoveTime.id === item.id}}" class="task-time-controls">
+              <picker mode="time" value="{{todayMoveTime.time}}" start="{{todayMoveTime.earliest}}" data-id="{{item.id}}" bindchange="changeTodayMoveTime">
+                <view class="task-new-time" aria-label="选择今天的新时间">今天 {{todayMoveTime.time}} <text>›</text></view>
+              </picker>
+              <button class="task-move-confirm" data-id="{{item.id}}" data-confirm-time="{{true}}" bindtap="moveTaskToToday">确认</button>
+              <button class="task-move-cancel" bindtap="cancelTodayMove">取消</button>
+            </view>
+            <view wx:else class="task-actions">
+              <button class="task-action" data-id="{{item.id}}" bindtap="moveTaskToToday" disabled="{{movingTaskId !== '' || skippingTaskId !== ''}}">
+                {{movingTaskId === item.id ? '正在改期…' : '改到今天'}}
+              </button>
+              <button class="task-action task-skip-single" data-id="{{item.id}}" bindtap="skipSinglePlan" disabled="{{movingTaskId !== '' || skippingTaskId !== ''}}">
+                {{skippingTaskId === item.id ? '正在处理…' : '跳过'}}
+              </button>
+            </view>
+          </block>
+        </view>
+        <view class="priority {{item.priority === 'high' ? 'high' : ''}}"></view>
+        <button class="task-more" data-id="{{item.id}}" bindtap="openTask" disabled="{{movingTaskId === item.id || skippingTaskId === item.id}}" aria-label="编辑计划"><view></view></button>
+      </view>
+    </view>
+    <view wx:elif="{{group.id === 'today'}}" class="empty-state card">今天暂无待办。</view>
+    <view wx:elif="{{group.id === 'completed' && completedExpanded}}" class="empty-state card">今天暂无已完成的计划。</view>
+  </block>
+  <view class="today-review-actions">
+    <button class="review-today" bindtap="openEveningReview">晚间复盘 →</button>
+    <button class="review-today" bindtap="addTomorrowTask">添加明日计划 →</button>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">今日小记</text>
+    <button class="text-action" bindtap="writeEntry">写下来 →</button>
+  </view>
+  <button wx:if="{{latestEntry}}" class="entry-card card" data-id="{{latestEntry.id}}" bindtap="writeEntry">
+    <view class="entry-meta"><text>{{latestEntry.mood}} 今天的小美好</text><text>{{latestEntry.visibilityLabel}}</text></view>
+    <text class="entry-title">{{latestEntry.displayTitle}}</text>
+    <view class="entry-content">{{latestEntry.content}}</view>
+  </button>
+  <view wx:else class="empty-state card">今天发生了什么？一句话，也值得好好收藏。</view>
+  <button class="voice-entry" bindtap="openVoice">
+    <view class="voice-icon"><image src="/assets/icons/mic.png" mode="aspectFit"/></view>
+    <view class="voice-copy"><text>说一句，也是一种记录</text><text>语音记录</text></view>
+    <text class="muted">›</text>
+  </button>
+  <button class="review-today" bindtap="openPlans">查看全部计划 →</button>
+</view>
+<note-editor wx:if="{{activeSheet === 'editor'}}" id="note-editor" entry-id="{{editorId}}" bind:close="closeSheet"/>
+<voice-sheet wx:elif="{{activeSheet === 'voice'}}" bind:close="closeSheet"/>

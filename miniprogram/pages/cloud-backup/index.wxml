@@ -1,0 +1,34 @@
+<view class="container">
+  <text class="page-title">云端备份</text>
+  <text class="page-subtitle">为日记、草稿、计划和照片留一份副本。</text>
+  <view class="card backup-status">
+    <line-icon name="cloud" tone="green"/>
+    <view class="backup-summary">
+      <text class="backup-heading">{{backup ? '最近的云端备份' : '云端备份状态'}}</text>
+      <text class="backup-detail" wx:if="{{!configured}}">待配置微信云开发</text>
+      <text class="backup-detail" wx:elif="{{loading}}">正在查询备份</text>
+      <text class="backup-detail" wx:elif="{{failed}}">暂时无法读取云端备份</text>
+      <text class="backup-detail" wx:elif="{{!backup}}">还没有云端备份</text>
+      <block wx:else>
+        <text class="backup-detail">{{lastBackupAt}}</text>
+        <text class="backup-detail">{{backup.entryCount}} 条日记和草稿 · {{backup.taskCount}} 项计划 · {{backup.photoCount}} 张照片</text>
+        <text wx:if="{{backup.missingPhotos}}" class="backup-detail">{{backup.missingPhotos}} 张旧照片的原文件已找不到</text>
+      </block>
+    </view>
+  </view>
+  <view class="card automatic-backup">
+    <view class="automatic-row">
+      <view class="automatic-copy">
+        <text class="backup-heading">自动备份</text>
+        <text class="backup-detail">只在本设备生效。有改动时，联网打开小程序会检查备份，每天最多一次。</text>
+      </view>
+      <switch checked="{{automatic}}" disabled="{{!configured}}" bindchange="toggleAutomatic" color="#506b52" aria-label="自动备份"/>
+    </view>
+    <text wx:if="{{automatic && automaticNote}}" class="backup-feedback">{{automaticNote}}</text>
+  </view>
+  <button wx:if="{{failed}}" class="secondary-button retry-button" bindtap="refresh">重新查询</button>
+  <button class="primary-button backup-button" disabled="{{!configured || loading || busy || failed}}" bindtap="askBackup">备份到云端</button>
+  <button class="secondary-button restore-button" disabled="{{!backup || loading || busy || failed}}" bindtap="askRestore">从云端恢复</button>
+  <text wx:if="{{status}}" class="backup-feedback">{{status}}</text>
+  <text class="backup-note">换手机后用同一微信账号打开小程序即可恢复。恢复时保留本机已有记录。</text>
+</view>

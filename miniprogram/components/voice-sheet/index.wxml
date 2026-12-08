@@ -1,0 +1,58 @@
+<view class="sheet-mask" bindtap="close" catchtouchmove="stopScroll"></view>
+<scroll-view scroll-y class="voice-sheet">
+  <view class="voice-content">
+    <view class="sheet-heading">
+      <text class="sheet-title">{{reviewingPlans ? '确认待办' : mode === 'review' ? '校对语音文字' : continuing ? '继续录音' : '说一句，小抄帮你记'}}</text>
+      <button class="sheet-close" bindtap="close" aria-label="{{reviewingPlans ? '返回校对' : '关闭语音面板'}}"><image class="close-icon" src="/assets/icons/close.png" mode="aspectFit"/></button>
+    </view>
+
+    <voice-plan-review wx:if="{{reviewingPlans}}" review-id="{{planReviewId}}" text="{{text}}" bind:close="closePlans"/>
+    <block wx:elif="{{mode === 'review'}}">
+      <text class="review-help">{{resumedReview ? '已恢复上次的校对内容。' : ''}}修改会暂存在本机，下次打开「语音」可继续校对。</text>
+      <view class="review-title-row">
+        <text class="field-label">标题</text>
+        <button wx:if="{{hasManualTitle}}" class="text-action" bindtap="useAutomaticTitle">恢复自动标题</button>
+      </view>
+      <input class="field-input review-title-input" value="{{title}}" placeholder="{{automaticTitle}}" maxlength="{{40}}" bindinput="editTitle" cursor-spacing="{{24}}" aria-label="日记标题"/>
+      <view class="review-title-row">
+        <text class="field-label">正文</text>
+        <button class="text-action" bindtap="openPlans" disabled="{{saving || !text}}">提取待办</button>
+      </view>
+      <textarea class="field-input voice-transcript" value="{{text}}" maxlength="{{-1}}" bindinput="editText" cursor-spacing="{{24}}" fixed="{{true}}" placeholder="输入日记内容" aria-label="校对日记内容"/>
+      <text wx:if="{{message}}" class="voice-error">{{message}}</text>
+      <button class="primary-button voice-start" bindtap="publishEntry" disabled="{{saving || !text}}">珍藏为日记</button>
+      <view class="review-actions">
+        <button class="secondary-button" bindtap="saveDraft" disabled="{{saving || !text}}">存为草稿</button>
+        <button class="secondary-button" bindtap="continueRecording" disabled="{{saving}}">继续录音</button>
+        <button class="secondary-button" bindtap="rerecord" disabled="{{saving}}">重新录音</button>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="voice-orb {{mode === 'recording' ? 'recording' : ''}}"><image class="orb-icon" src="/assets/icons/mic.png" mode="aspectFit"/></view>
+      <text class="voice-title" wx:if="{{mode === 'recording'}}">正在录音</text>
+      <text class="voice-title" wx:elif="{{mode === 'transcribing'}}">正在转成文字</text>
+      <text class="voice-title" wx:else>想记录点什么？</text>
+
+      <text class="voice-time" wx:if="{{mode === 'recording' || mode === 'stopping'}}">{{elapsed}} / {{limit}}</text>
+      <text class="voice-intro" wx:elif="{{mode === 'transcribing'}}">{{continuing ? '这段文字将接在正文末尾。' : '转写后可以修改文字。'}}</text>
+      <view class="voice-example" wx:elif="{{!continuing && mode === 'ready' && serviceReady && !message}}">例如：“今天下班买了排骨，回家煮了汤。”</view>
+      <text wx:if="{{message}}" class="voice-error">{{message}}</text>
+      <text wx:if="{{serviceMessage}}" class="voice-error">{{serviceMessage}}</text>
+
+      <button wx:if="{{checkingService}}" class="primary-button voice-start" disabled>正在连接转写服务</button>
+      <button wx:elif="{{!serviceReady}}" class="primary-button voice-start" bindtap="preparePanel">重试</button>
+      <button wx:elif="{{mode === 'recording'}}" class="primary-button voice-start" bindtap="stopRecording"><view class="stop-icon"></view>结束录音并转写</button>
+      <button wx:elif="{{mode === 'authorizing' || mode === 'stopping' || mode === 'transcribing'}}" class="primary-button voice-start" disabled>{{mode === 'authorizing' ? '正在打开麦克风' : mode === 'stopping' ? '正在结束录音' : '正在转写'}}</button>
+      <button wx:elif="{{needsMic}}" class="primary-button voice-start" bindtap="openMicSettings">打开麦克风设置</button>
+      <block wx:elif="{{canRetry}}">
+        <button class="primary-button voice-start" bindtap="runTranscription">{{continuing ? '重新转写本段' : '重新转写'}}</button>
+        <button class="secondary-button" bindtap="rerecord">{{continuing ? '重录本段' : '重新录音'}}</button>
+      </block>
+      <button wx:else class="primary-button voice-start" bindtap="startRecording"><image class="start-icon" src="/assets/icons/mic-light.png" mode="aspectFit"/>开始录音</button>
+
+      <text wx:if="{{mode === 'ready' && serviceReady}}" class="voice-intro">单段最多 {{maxSeconds}} 秒。录音仅用于语音转文字，日记只保存你确认的内容。</text>
+      <button wx:if="{{continuing}}" class="secondary-button" bindtap="returnToReview">返回校对</button>
+    </block>
+  </view>
+</scroll-view>

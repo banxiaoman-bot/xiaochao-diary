@@ -1,0 +1,101 @@
+<page-meta page-style="{{(activeSheet || readingEntry) ? 'overflow: hidden' : ''}}"/>
+<brand-header class="tab-brand"/>
+<view class="container tab-page">
+  <view class="journal-header">
+    <view>
+      <text class="page-eyebrow">MY LITTLE STORIES</text>
+      <text class="page-title">我的日记</text>
+      <text class="page-subtitle">每一个普通的日子，都闪着光。</text>
+    </view>
+    <button class="write-button" bindtap="writeEntry" aria-label="写日记"><image src="/assets/icons/write.png" mode="aspectFit"/></button>
+  </view>
+  <view class="journal-stats">
+    <text>认真记录了 <text>{{recordedDays}}</text> 天</text>
+    <text>收藏了 <text>{{totalEntries}}</text> 个瞬间</text>
+  </view>
+  <button wx:if="{{draftCount}}" class="journal-draft-bar card" bindtap="openDrafts">
+    <text>草稿箱有 {{draftCount}} 篇未完成的日记</text>
+    <text class="journal-draft-link">去继续 ›</text>
+  </button>
+  <view class="view-switch">
+    <button class="{{viewMode === 'timeline' ? 'active' : ''}}" data-mode="timeline" bindtap="setView">时间线</button>
+    <button class="{{viewMode === 'calendar' ? 'active' : ''}}" data-mode="calendar" bindtap="setView">日历</button>
+    <button class="search-button {{showSearch ? 'active' : ''}}" bindtap="toggleSearch" aria-label="搜索日记"><image class="search-icon" src="/assets/icons/search.png" mode="aspectFit"/></button>
+  </view>
+  <view wx:if="{{showSearch}}" class="journal-search">
+    <input class="field-input" focus value="{{query}}" bindinput="onSearch" placeholder="搜索标题、正文或标签"/>
+  </view>
+  <view class="filters">
+    <button wx:for="{{filters}}" wx:key="value" class="{{item.value === filter ? 'active' : ''}}" data-value="{{item.value}}" bindtap="setFilter">{{item.label}}</button>
+    <text>{{count}} 篇</text>
+  </view>
+
+  <view wx:if="{{viewMode === 'calendar'}}" class="calendar card">
+    <view class="calendar-title">
+      <button data-offset="-1" bindtap="changeMonth" aria-label="上个月">‹</button>
+      <text>{{calendarLabel}}</text>
+      <button data-offset="1" bindtap="changeMonth" aria-label="下个月">›</button>
+    </view>
+    <view class="calendar-grid">
+      <text wx:for="{{weekdays}}" wx:key="*this" class="weekday">{{item}}</text>
+      <block wx:for="{{calendarDays}}" wx:key="key">
+        <button wx:if="{{item.date}}" class="calendar-day {{item.selected ? 'selected' : ''}} {{item.today ? 'today' : ''}}" data-date="{{item.date}}" bindtap="toggleDate">
+          <text>{{item.day}}</text>
+          <view wx:if="{{item.hasEntry}}" class="calendar-dot"></view>
+        </button>
+        <view wx:else class="calendar-day"></view>
+      </block>
+    </view>
+    <text class="calendar-hint">{{selectedDate ? '再次点选日期可查看本月全部日记' : '有圆点的日期记录了小日记'}}</text>
+  </view>
+
+  <view wx:for="{{groups}}" wx:for-item="month" wx:key="key" class="timeline-month">
+    <view class="month-divider"><text>{{month.label}}</text><text>{{month.year}}</text><view></view></view>
+    <view wx:for="{{month.entries}}" wx:for-item="entry" wx:key="id" class="timeline-entry">
+      <view class="timeline-date"><text>{{entry.day}}</text><text>{{entry.weekday}}</text></view>
+      <view class="journal-card card" data-id="{{entry.id}}" bindtap="openEntry">
+        <view class="journal-meta"><text>{{entry.mood}}</text><text>{{entry.time}}</text></view>
+        <text class="journal-title">{{entry.displayTitle}}</text>
+        <view class="journal-content">{{entry.content}}</view>
+        <view wx:if="{{entry.attachments.length}}" class="attachment-row">
+          <image wx:for="{{entry.previews}}" wx:for-item="attachment" wx:key="id" src="{{attachment.filePath}}" mode="aspectFill"/>
+        </view>
+        <view class="journal-footer">
+          <text class="journal-tags">{{entry.tagsText}}</text>
+          <button wx:if="{{entry.isShared}}" class="visibility-badge shared" data-id="{{entry.id}}" catchtap="revokeShare" disabled="{{!!revokingEntryId}}">{{revokingEntryId === entry.id ? '撤回中…' : '撤回分享'}}</button>
+          <text wx:else class="visibility-badge">仅自己</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{!count}}" class="empty-state card">{{emptyMessage}}</view>
+</view>
+<note-editor wx:if="{{activeSheet === 'editor'}}" id="note-editor" entry-id="{{editorId}}" bind:close="closeSheet"/>
+<voice-sheet wx:elif="{{activeSheet === 'voice'}}" bind:close="closeSheet"/>
+<block wx:elif="{{readingEntry}}">
+  <view class="sheet-mask" bindtap="closeReader" catchtouchmove="stopScroll"></view>
+  <view class="reader-sheet">
+    <view class="sheet-heading reader-heading">
+      <view class="reader-meta">
+        <text class="reader-mood">{{readingEntry.mood}}</text>
+        <text class="reader-date">{{readingEntry.fullDate}}</text>
+        <text class="visibility-badge {{readingEntry.isShared ? 'shared' : ''}}">{{readingEntry.isShared ? '已分享' : '仅自己'}}</text>
+      </view>
+      <button class="sheet-close" bindtap="closeReader" aria-label="关闭日记详情"><image class="close-icon" src="/assets/icons/close.png" mode="aspectFit"/></button>
+    </view>
+    <scroll-view scroll-y class="reader-scroll">
+      <view class="reader-body">
+        <text class="reader-title">{{readingEntry.displayTitle}}</text>
+        <text class="reader-content" user-select>{{readingEntry.content}}</text>
+        <view wx:if="{{readingEntry.attachments.length}}" class="reader-photos">
+          <image wx:for="{{readingEntry.attachments}}" wx:key="id" class="reader-photo" src="{{item.filePath}}" mode="aspectFill" data-path="{{item.filePath}}" bindtap="previewReadingPhoto"/>
+        </view>
+        <text wx:if="{{readingEntry.tagsText}}" class="reader-tags">{{readingEntry.tagsText}}</text>
+      </view>
+    </scroll-view>
+    <view class="reader-footer">
+      <button class="secondary-button reader-close" bindtap="closeReader">关闭</button>
+      <button class="primary-button reader-edit" bindtap="editReadingEntry">编辑 / 分享</button>
+    </view>
+  </view>
+</block>

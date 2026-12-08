@@ -1,0 +1,15 @@
+{
+  "name": "xiaochao-diary",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "小抄日记：私密日记、每日计划与指定好友分享",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test tests/domain.test.js tests/cloud-backup.test.js tests/voice.test.js tests/wechat-reminders.test.js tests/diary-share.test.js"
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "^4.1.0",
+    "typescript": "^5.9.3"
+  }
+}

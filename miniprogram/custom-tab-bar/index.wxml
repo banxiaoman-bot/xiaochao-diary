@@ -1,0 +1,9 @@
+<view wx:if="{{!obscured}}" class="tab-bar">
+  <button
+    wx:for="{{tabs}}" wx:key="icon"
+    class="tab-item {{item.path === activePath ? 'active' : ''}} {{item.action === 'write' ? 'write-item' : ''}}"
+    data-index="{{index}}" bindtap="selectItem" aria-label="{{item.label}}">
+    <view class="tab-icon"><image class="tab-image" src="/assets/icons/{{item.icon}}.png" mode="aspectFit"/></view>
+    <text wx:if="{{item.action !== 'write'}}">{{item.label}}</text>
+  </button>
+</view>

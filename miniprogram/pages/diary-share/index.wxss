@@ -1,0 +1,11 @@
+.diary-share-page { padding-bottom: calc(42rpx + env(safe-area-inset-bottom)); }
+.diary-share-page .page-title { margin-bottom: 30rpx; }
+.share-status { padding: 26rpx; }
+.share-entry-title { display: block; font: 600 31rpx/1.4 var(--serif); overflow-wrap: anywhere; }
+.share-help { display: block; margin-top: 12rpx; color: var(--muted); font-size: 24rpx; line-height: 1.55; }
+.share-preview { max-height: 360rpx; margin-top: 16rpx; font-size: 26rpx; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap; }
+.share-main { margin-top: 20rpx; }
+.share-photos { margin-top: 22rpx; padding: 24rpx 26rpx; }
+.share-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10rpx; margin-top: 20rpx; }
+.share-photo-grid image { width: 100%; height: 122rpx; border-radius: 12rpx; background: #edf0e7; }
+.share-photo-canvas { position: fixed; top: 0; left: -10px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }

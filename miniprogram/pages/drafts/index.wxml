@@ -1,0 +1,19 @@
+<view class="container">
+  <block wx:if="{{drafts.length}}">
+    <text class="page-subtitle draft-count">{{drafts.length}} 篇未完成的日记</text>
+    <view class="draft-list">
+      <view class="draft-card card" wx:for="{{drafts}}" wx:key="id">
+        <button class="draft-main" data-id="{{item.id}}" bindtap="editDraft">
+          <view class="draft-copy">
+            <text class="draft-title">{{item.title}}</text>
+            <text class="draft-preview" wx:if="{{item.preview}}">{{item.preview}}</text>
+            <text class="draft-time">编辑于 {{item.editedAt}}</text>
+          </view>
+          <text class="draft-chevron">›</text>
+        </button>
+        <button class="draft-delete" data-id="{{item.id}}" bindtap="removeDraft" aria-label="删除草稿">删除</button>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty-state card">暂时没有未完成的日记。</view>
+</view>

@@ -1,0 +1,24 @@
+.sheet-mask {
+  position: fixed;
+  z-index: 21;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(43,55,41,.40);
+  backdrop-filter: blur(4px);
+}
+.sheet-heading { display: flex; align-items: center; justify-content: space-between; }
+.sheet-title { font: 600 39rpx/1.25 var(--serif); }
+.sheet-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 59rpx;
+  height: 59rpx;
+  flex: none;
+  border-radius: 50%;
+  background: #ebece4;
+  color: #67745f;
+}
+.close-icon { width: 31rpx; height: 31rpx; }

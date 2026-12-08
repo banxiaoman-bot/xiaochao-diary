@@ -1,0 +1,35 @@
+.profile-heading { display: flex; align-items: center; margin: 4rpx 0 48rpx; }
+.avatar { width: 119rpx; height: 119rpx; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 39rpx; background: #ede6d5; color: #8a744c; font: 43rpx/1 var(--serif); transform: rotate(-3deg); position: relative; overflow: visible; }
+.avatar-image { width: 100%; height: 100%; border-radius: 39rpx; display: block; }
+.avatar-default { width: 58rpx; height: 58rpx; }
+.avatar-leaf { position: absolute; right: -12rpx; bottom: -5rpx; width: 49rpx; height: 49rpx; transform: rotate(5deg); }
+.profile-copy { flex: 1; min-width: 0; margin: 0 21rpx 0 27rpx; }
+.profile-name-row { display: flex; align-items: baseline; gap: 12rpx; margin-bottom: 12rpx; }
+.profile-name { display: block; font: 600 48rpx/1.2 var(--serif); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-edit-tag { flex: none; padding: 4rpx 12rpx; border-radius: 16rpx; background: #eef1e7; color: var(--green); font-size: 19rpx; }
+.profile-copy .page-subtitle { font-size: 20rpx; }
+.settings-button { display: flex; align-items: center; justify-content: center; flex: none; width: 60rpx; height: 60rpx; border-radius: 21rpx; background: #eaf0e3; }
+.settings-icon { width: 37rpx; height: 37rpx; }
+.profile-stats { display: flex; align-items: center; padding: 31rpx 0; margin-bottom: 37rpx; border-radius: 35rpx; }
+.profile-stats > view { text-align: center; flex: 1; position: relative; }
+.profile-stats > view + view::before { content: ''; position: absolute; left: 0; top: 13rpx; bottom: 11rpx; width: 1px; background: #eceee6; }
+.stat-number, .stat-label { display: block; }
+.stat-number { color: var(--green); font: 54rpx/1.12 Georgia, serif; }
+.percent { font-size: 28rpx; }
+.stat-label { color: var(--muted); font-size: 19rpx; margin-top: 13rpx; }
+.review-card { position: relative; overflow: hidden; color: #fff; border-radius: 35rpx; padding: 50rpx 42rpx 37rpx; }
+.review-eyebrow, .review-title, .review-copy { position: relative; z-index: 1; display: block; }
+.review-eyebrow { color: #d1dbc8; font-size: 17rpx; letter-spacing: 3rpx; }
+.review-title { font: 500 36rpx/1.3 var(--serif); margin: 22rpx 0 21rpx; }
+.review-copy { color: #d2ddce; font-size: 21rpx; line-height: 1.85; }
+.review-link { position: relative; z-index: 1; color: #e4eddb; font-size: 21rpx; text-align: left; padding: 12rpx 0 0; margin-top: 22rpx; }
+.review-leaf { position: absolute; bottom: 17rpx; right: 12rpx; width: 162rpx; height: 162rpx; opacity: .36; transform: rotate(-12deg); filter: brightness(1.4); }
+.settings-group { margin-top: 46rpx; }
+.settings-title { display: block; color: var(--muted); font-size: 22rpx; margin: 0 0 14rpx 7rpx; }
+.settings-list { overflow: hidden; border-radius: 28rpx; background: #fff; }
+.settings-list button { display: flex; align-items: center; width: 100%; text-align: left; padding: 24rpx 27rpx; }
+.settings-list button + button { border-top: 1px solid #eef0e8; }
+.settings-copy { flex: 1; min-width: 0; padding: 0 23rpx; }
+.settings-copy text { display: block; font-size: 25rpx; }
+.settings-copy text + text { font-size: 18rpx; color: var(--muted); margin-top: 7rpx; }
+.chevron { color: #85917e; font-size: 33rpx; line-height: 1; }

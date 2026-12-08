@@ -1,0 +1,44 @@
+.filter-scroll{margin:28rpx -32rpx 26rpx;white-space:nowrap}.plan-filters{display:inline-flex;gap:12rpx;padding:0 32rpx}.plan-filters button{font-size:23rpx;color:#909985;padding:13rpx 24rpx;border-radius:25rpx;background:#f0f1e9}.plan-filters button.active{background:#536e54;color:#fff}.plan-list{display:flex;flex-direction:column;gap:15rpx}.plan-card{display:flex;align-items:center;gap:18rpx;padding:24rpx}.task-check{width:40rpx;height:40rpx;border:2rpx solid #bac4b2;border-radius:12rpx;color:#fff;flex:none}.task-check.completed{background:#536e54;border-color:#536e54}.plan-card>view{flex:1}.plan-title{display:block;font-size:27rpx}.plan-card>view>text+text{display:block;font-size:20rpx;color:#9ba28f;margin-top:6rpx}.delete-task{font-size:36rpx;color:#a5ac9c;padding:12rpx}.add-plan{margin-top:28rpx}.sheet-backdrop{position:fixed;inset:0;background:#26302260;z-index:10;display:flex;align-items:flex-end}.edit-sheet{background:#fafaf6;width:100%;border-radius:36rpx 36rpx 0 0;padding:32rpx;padding-bottom:calc(32rpx + env(safe-area-inset-bottom));max-height:90vh;overflow-y:auto}.sheet-title{display:flex;justify-content:space-between;align-items:center;font-family:"Songti SC",serif;font-size:36rpx;font-weight:600}.sheet-title button{font-size:38rpx;color:#929a89;padding:10rpx}.priority-select{display:flex;gap:16rpx}.priority-select button{flex:1;padding:20rpx;background:#fff;border:1rpx solid #e5e8dd;border-radius:18rpx;font-size:22rpx}.priority-select button.selected{background:#eaf0e3;border-color:#8fa27d;color:#536e54}.reminder-note{display:block;font-size:19rpx;color:#9bA18f;line-height:1.8;margin:20rpx 0}
+.plan-copy { min-width: 0; }
+.plan-details { display: block; width: 100%; text-align: left; }
+.plan-title { overflow-wrap: anywhere; }
+.plan-meta { display: block; margin-top: 6rpx; color: var(--muted); font-size: 21rpx; }
+.plan-search {
+  display: flex; align-items: center; gap: 16rpx; min-height: 76rpx; margin-top: 24rpx;
+  padding: 0 22rpx; border: 1rpx solid #e5e8dd; border-radius: 20rpx; background: #fff;
+}
+.plan-search-icon { flex: none; width: 30rpx; height: 30rpx; }
+.plan-search-input { flex: 1; min-width: 0; min-height: 72rpx; font-size: 26rpx; }
+.plan-search-clear { flex: none; min-width: 48rpx; min-height: 52rpx; color: var(--muted); font-size: 34rpx; }
+.plan-note-preview {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  margin-top: 8rpx; color: var(--muted); font-size: 23rpx; line-height: 1.5; overflow-wrap: anywhere;
+}
+.plan-note-input { height: 116rpx; }
+.plan-skip { display: inline-flex; align-items: center; min-height: 48rpx; color: var(--green); font-size: 23rpx; }
+.plan-reminder-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6rpx 14rpx; margin-top: 12rpx; }
+.plan-reminder-entry, .reminder-channel-button { min-height: 52rpx; padding: 8rpx 16rpx; border-radius: 14rpx; background: #eaf0e3; color: var(--green); font-size: 24rpx; }
+.plan-reminder-summary { color: var(--muted); font-size: 22rpx; }
+.reminder-plan-sheet, .reminder-settings-sheet { padding-bottom: calc(40rpx + env(safe-area-inset-bottom)); }
+.reminder-settings-plan { display: block; margin: 8rpx 0 24rpx; color: var(--muted); font-size: 26rpx; overflow-wrap: anywhere; }
+.reminder-channel { margin-top: 16rpx; padding: 22rpx; background: #fff; border: 1rpx solid #e5e8dd; border-radius: 22rpx; }
+.reminder-channel-title { display: block; font-size: 28rpx; font-weight: 600; }
+.reminder-channel-status, .reminder-channel-help { display: block; margin-top: 6rpx; color: var(--muted); font-size: 23rpx; line-height: 1.5; }
+.reminder-channel-actions { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 16rpx; }
+.reminder-plan-name { display: block; margin-top: 20rpx; font-size: 32rpx; font-weight: 600; overflow-wrap: anywhere; }
+.reminder-plan-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12rpx; margin: 16rpx 0; color: var(--muted); font-size: 24rpx; }
+.reminder-plan-status { padding: 4rpx 14rpx; border-radius: 18rpx; background: #eef2e8; color: var(--green); }
+.plan-field-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14rpx; }
+.plan-field-head .field-label { margin-bottom: 0; }
+.plan-field-clear { padding: 4rpx 8rpx; color: var(--green); font-size: 22rpx; }
+.plan-edit-reminder {
+  width: 100%;
+  margin: 16rpx 0 4rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 20rpx;
+  background: #eff3e8;
+  color: var(--green);
+  font-size: 24rpx;
+  text-align: left;
+}
+.save-plan { margin-top: 20rpx; }

@@ -1,0 +1,6 @@
+{
+  "permissions": { "openapi": ["subscribeMessage.send"] },
+  "triggers": [
+    { "name": "reminderTimer", "type": "timer", "config": "0 * * * * * *" }
+  ]
+}

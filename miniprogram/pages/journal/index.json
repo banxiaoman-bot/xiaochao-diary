@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "brand-header": "/components/brand-header/index",
+    "note-editor": "/components/note-editor/index",
+    "voice-sheet": "/components/voice-sheet/index"
+  }
+}

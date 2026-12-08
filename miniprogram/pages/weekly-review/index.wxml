@@ -1,0 +1,38 @@
+<view class="container week-page">
+  <block wx:if="{{ready}}">
+    <view class="week-cover paper-texture">
+      <text class="week-caption">本周</text>
+      <text class="week-range">{{start}} 至 {{end}}</text>
+      <button class="week-reminders" bindtap="openReminders">计划提醒　›</button>
+    </view>
+    <button class="primary-button week-write" disabled="{{opening}}" bindtap="writeReview">{{draftLabel}}</button>
+
+    <view class="section-header"><text class="section-title">本周计划</text></view>
+    <view wx:for="{{groups}}" wx:for-item="group" wx:key="status" class="week-card card">
+      <view class="week-card-header">
+        <text>{{group.label}}</text>
+        <text class="week-count">{{group.items.length}} 件</text>
+      </view>
+      <view wx:if="{{group.items.length}}" class="week-list">
+        <view class="week-row" wx:for="{{group.items}}" wx:key="id">
+          <text class="week-row-title">{{item.title}}</text>
+          <text class="week-date">{{item.date}}</text>
+        </view>
+      </view>
+      <text wx:else class="week-empty">{{group.empty}}</text>
+    </view>
+
+    <view class="section-header"><text class="section-title">本周日记</text><text class="week-count">珍藏 {{journals.length}} 篇</text></view>
+    <view wx:if="{{journals.length}}" class="week-card week-journals card">
+      <button class="week-row journal-link" wx:for="{{journals}}" wx:key="id" data-id="{{item.id}}" bindtap="openDiary">
+        <text class="week-row-title">{{item.title}}</text>
+        <text class="week-date">{{item.date}}　›</text>
+      </button>
+    </view>
+    <view wx:else class="empty-state card">这周还没有珍藏日记。</view>
+  </block>
+  <view wx:else class="empty-state card">
+    <text>暂时无法读取本机记录。</text>
+    <button class="secondary-button" bindtap="refresh">重试</button>
+  </view>
+</view>

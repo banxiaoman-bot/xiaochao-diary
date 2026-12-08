@@ -1,0 +1,1 @@
+<view class="line-icon tone-{{tone}}"><image class="icon-image" src="{{src}}" mode="aspectFit"/></view>

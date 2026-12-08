@@ -1,0 +1,39 @@
+<checkbox-group class="voice-plan-list" wx:if="{{suggestions.length}}" bindchange="changeSelection">
+  <view class="voice-plan-card" wx:for="{{suggestions}}" wx:key="requestId">
+    <block wx:if="{{item.added}}">
+      <view class="voice-plan-summary">
+        <text class="voice-plan-title">{{item.title}}</text>
+        <text class="voice-plan-added">已加入</text>
+      </view>
+      <text class="voice-plan-date">{{item.taskDate}} {{item.time || item.timePeriod}}</text>
+    </block>
+    <block wx:else>
+      <view class="voice-plan-heading">
+        <text class="field-label">待办内容</text>
+        <label class="voice-plan-select"><checkbox class="voice-plan-checkbox" value="{{item.requestId}}" checked="{{item.selected}}" color="#4e6b53"/>加入计划</label>
+      </view>
+      <input class="field-input" value="{{item.title}}" maxlength="{{-1}}" data-index="{{index}}" bindinput="editTitle" aria-label="待办内容"/>
+      <view class="voice-plan-fields">
+        <view class="voice-plan-field">
+          <text class="field-label">日期</text>
+          <picker mode="date" value="{{item.taskDate}}" data-index="{{index}}" bindchange="editDate">
+            <view class="field-input voice-plan-picker">{{item.taskDate}}</view>
+          </picker>
+        </view>
+        <view class="voice-plan-field">
+          <text class="field-label">{{item.timePeriod && !item.time ? '时段（可选几点）' : '时间'}}</text>
+          <picker mode="time" value="{{item.time || '09:00'}}" data-index="{{index}}" bindchange="editTime">
+            <view class="field-input voice-plan-picker">{{item.time || item.timePeriod || '选择时间'}}</view>
+          </picker>
+        </view>
+      </view>
+    </block>
+  </view>
+</checkbox-group>
+<view wx:else class="empty-state">
+  <text>没有找到带日期、时段或具体时间的待办。</text>
+  <text class="voice-plan-example">可以试试「明天上午去取快递」。</text>
+</view>
+<text wx:if="{{message}}" class="voice-plan-error">{{message}}</text>
+<button wx:if="{{hasPending}}" class="primary-button {{selectedCount ? '' : 'voice-plan-submit-disabled'}}" disabled="{{!selectedCount}}" bindtap="addSelectedPlans">{{selectedCount ? '加入 ' + selectedCount + ' 条计划' : '请勾选待办'}}</button>
+<button class="secondary-button" bindtap="close">返回校对</button>

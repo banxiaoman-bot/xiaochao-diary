@@ -1,0 +1,15 @@
+<scroll-view class="screen" scroll-y type="list">
+  <view class="layout">
+    <text wx:if="{{loading}}" class="notice">正在核对查看权限…</text>
+    <view wx:elif="{{entry}}" class="paper">
+      <text class="stamp">{{entry.date}}</text>
+      <text class="title">{{entry.title || '无标题的小日记'}}</text>
+      <text class="body">{{entry.content}}</text>
+    </view>
+    <block wx:else>
+      <text class="notice">{{error}}</text>
+      <button wx:if="{{hasLink}}" class="secondary" bindtap="readCard">重新检查</button>
+      <button class="secondary" bindtap="openDiaryApp">打开小抄日记</button>
+    </block>
+  </view>
+</scroll-view>

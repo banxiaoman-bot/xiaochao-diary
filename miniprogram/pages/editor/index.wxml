@@ -1,0 +1,1 @@
+<note-editor wx:if="{{ready}}" id="note-editor" entry-id="{{entryId}}" full-page bind:close="closeEditor"/>

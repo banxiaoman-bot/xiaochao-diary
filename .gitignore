@@ -1,0 +1,17 @@
+node_modules/
+.venv/
+.vscode/
+/project.private.config.json
+/miniprogram/**/*.js
+/miniprogram/**/*.js.map
+.env
+.env.*
+*.local
+*.local.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+.DS_Store
+Thumbs.db

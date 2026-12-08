@@ -1,0 +1,85 @@
+<view class="container evening-page">
+  <view wx:if="{{ready}}" class="evening-review-card paper-texture">
+    <text class="evening-date">{{today}}</text>
+    <text class="evening-heading">回顾今天</text>
+    <text class="evening-progress">已完成 {{completedCount}} 件 · 待处理 {{unfinishedCount}} 件</text>
+    <button class="evening-write" disabled="{{opening}}" bindtap="writeReview">{{draftLabel}}</button>
+    <button wx:if="{{canSupplement}}" class="evening-supplement-link" disabled="{{opening}}" bindtap="previewCompletedPlans">补入已完成计划</button>
+  </view>
+  <view wx:else class="empty-state card">暂时无法读取今天的记录。</view>
+
+  <view wx:if="{{supplementPreview}}" class="evening-supplement card">
+    <view class="evening-supplement-head">
+      <text class="evening-section-title">补入预览</text>
+      <button class="evening-link" bindtap="closeSupplementPreview">取消</button>
+    </view>
+    <view class="evening-task" wx:for="{{supplementPreview.plans}}" wx:key="id">
+      <text class="evening-task-title">{{item.title}}</text>
+    </view>
+    <button class="primary-button evening-supplement-confirm" bindtap="confirmCompletedPlans">确认补入 {{supplementPreview.plans.length}} 条</button>
+  </view>
+
+  <block wx:if="{{movablePlans.length}}">
+    <view class="evening-section-head"><text class="evening-section-title">今天未完成的单次计划</text></view>
+    <view class="evening-tomorrow card">
+      <view wx:for="{{movablePlans}}" wx:key="id" class="evening-task">
+        <text class="evening-task-time">{{item.time}}</text>
+        <text class="evening-task-title evening-move-title">{{item.title}}</text>
+        <button class="evening-move" data-id="{{item.id}}" bindtap="movePlanToTomorrow" disabled="{{movingPlanId !== ''}}"
+          aria-label="{{'将' + item.title + '移到明天'}}">{{movingPlanId === item.id ? '正在移动…' : '移到明天'}}</button>
+      </view>
+    </view>
+  </block>
+
+  <view class="evening-section-head">
+    <view><text class="evening-section-title">明日计划</text><text wx:if="{{tomorrow}}" class="evening-section-date">{{tomorrow}}</text></view>
+    <view wx:if="{{!tomorrowSelection}}" class="evening-section-actions">
+      <button wx:if="{{canSupplement && tomorrowPlans.length}}" class="evening-link" bindtap="openTomorrowSelection">带入复盘</button>
+      <button class="evening-link" bindtap="addTomorrowTask">＋ 添加</button>
+    </view>
+  </view>
+  <view wx:if="{{tomorrowSelection}}" class="evening-supplement card">
+    <view class="evening-supplement-head">
+      <text class="evening-section-title">{{tomorrowSelection.preview ? '带入复盘预览' : '勾选明日计划'}}</text>
+      <button class="evening-link" bindtap="closeTomorrowSelection">取消</button>
+    </view>
+    <checkbox-group bindchange="chooseTomorrowPlans">
+      <label wx:for="{{tomorrowSelection.preview || tomorrowSelection.options}}" wx:key="id" class="evening-task">
+        <checkbox wx:if="{{!tomorrowSelection.preview}}" class="evening-plan-checkbox" value="{{item.id}}" checked="{{item.checked}}" color="#536e54"/>
+        <view class="evening-plan-copy">
+          <text class="evening-task-title">{{item.title}}</text>
+          <view class="evening-plan-meta">
+            <text>{{item.time}}</text><text class="{{item.priorityLabel === '重要' ? 'evening-plan-important' : ''}}">{{item.priorityLabel}}</text>
+          </view>
+        </view>
+      </label>
+    </checkbox-group>
+    <view wx:if="{{tomorrowSelection.preview}}" class="evening-preview-actions">
+      <button class="evening-link" bindtap="returnToTomorrowSelection">返回勾选</button>
+      <button class="primary-button" bindtap="confirmTomorrowPlans">确认带入 {{tomorrowSelection.preview.length}} 条</button>
+    </view>
+    <button wx:else class="primary-button evening-supplement-confirm" disabled="{{!tomorrowSelection.selectedCount}}" bindtap="applySelectedTomorrowPlans">
+      {{tomorrowSelection.selectedCount ? '确认带入 ' + tomorrowSelection.selectedCount + ' 条' : '请勾选要带入的计划'}}
+    </button>
+  </view>
+  <view wx:elif="{{tomorrowPlans.length}}" class="evening-tomorrow card">
+    <button wx:for="{{tomorrowPlans}}" wx:key="id" class="evening-task" data-id="{{item.id}}" bindtap="editTomorrowTask">
+      <text class="evening-task-time">{{item.time}}</text><text class="evening-task-title">{{item.title}}</text>
+    </button>
+  </view>
+  <view wx:elif="{{ready}}" class="empty-state card">明天还没有安排。</view>
+
+  <view class="evening-section-head"><text class="evening-section-title">晚间复盘提醒</text></view>
+  <view class="evening-settings card">
+    <picker mode="time" value="{{reminderTime}}" bindchange="changeTime" disabled="{{adding}}">
+      <view class="evening-setting-row"><text>提醒时间</text><text>{{reminderTime}}　›</text></view>
+    </picker>
+    <text wx:if="{{calendarStatus === 'added'}}" class="evening-setting-help">
+      {{calendarTime === reminderTime ? '手机日历每天 ' + calendarTime + ' 提醒。' : '原日程每天 ' + calendarTime + ' 提醒。请先删除原日程，再添加新的时间。'}}
+    </text>
+    <text wx:elif="{{calendarStatus === 'pending'}}" class="evening-setting-help">请先确认手机日历里有没有原日程。</text>
+    <text wx:else class="evening-setting-help">添加后，手机日历每天到点提醒。</text>
+    <button wx:if="{{calendarStatus === 'off'}}" class="evening-setting-button" disabled="{{adding}}" bindtap="addReminder">{{adding ? '正在添加…' : '添加到手机日历'}}</button>
+    <button wx:else class="evening-setting-button" bindtap="manageReminder">{{calendarStatus === 'pending' ? '确认日历状态' : '管理日历提醒'}}</button>
+  </view>
+</view>

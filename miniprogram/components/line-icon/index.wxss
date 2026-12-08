@@ -1,0 +1,14 @@
+.line-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 62rpx;
+  height: 62rpx;
+  border-radius: 20rpx;
+}
+.icon-image { width: 40rpx; height: 40rpx; }
+.tone-green { background: #eaf0e3; }
+.tone-orange { background: #f6ecdd; }
+.tone-sage { background: #e7efea; }
+.tone-beige { background: #f2eee5; }

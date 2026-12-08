@@ -1,0 +1,132 @@
+<page-meta page-style="{{(editing || reminderSettings || restorePlan || reminderPlan) ? 'overflow: hidden' : ''}}"/>
+<view class="container">
+  <text class="page-eyebrow">MY LITTLE PLANS</text><text class="page-title">全部计划</text><text class="page-subtitle">按自己的节奏，一件件来。</text>
+  <view class="plan-search">
+    <image class="plan-search-icon" src="/assets/icons/search.png" mode="aspectFit"/>
+    <input class="plan-search-input" value="{{query}}" bindinput="onSearch" placeholder="搜索标题或备注" aria-label="搜索计划" confirm-type="search"/>
+    <button wx:if="{{query}}" class="plan-search-clear" bindtap="clearSearch" aria-label="清空搜索">×</button>
+  </view>
+  <scroll-view scroll-x class="filter-scroll" enhanced show-scrollbar="{{false}}"><view class="plan-filters"><button wx:for="{{filters}}" wx:key="value" class="{{item.active ? 'active' : ''}}" data-value="{{item.value}}" bindtap="setFilter">{{item.label}}</button></view></scroll-view>
+  <view class="plan-list">
+    <view wx:for="{{tasks}}" wx:key="id" class="plan-card card">
+      <button wx:if="{{!item.skipped}}" class="task-check {{item.completed ? 'completed' : ''}}" data-id="{{item.id}}" bindtap="toggleTask" aria-label="{{item.completed ? '标为待完成' : '标为已完成'}}">{{item.checkedText}}</button>
+      <view class="plan-copy">
+        <button class="plan-details" data-id="{{item.id}}" bindtap="editTask" aria-label="编辑计划 {{item.title}}">
+          <text class="plan-title">{{item.title}}</text>
+          <text wx:if="{{searching}}" class="plan-meta">{{item.dateLabel}} · {{item.statusLabel}} · {{item.repeatLabel}}</text>
+          <text wx:else class="plan-meta">{{item.skipped ? '已跳过 · ' : item.overdue ? '已逾期 · ' : ''}}{{item.dateLabel}} {{item.repeatLabel}}</text>
+          <text wx:if="{{searching && item.note}}" class="plan-note-preview">{{item.note}}</text>
+        </button>
+        <view class="plan-reminder-row">
+          <button wx:if="{{item.canRestore}}" class="plan-reminder-entry" data-id="{{item.id}}" bindtap="openRestorePlan">恢复待办</button>
+          <button class="plan-reminder-entry" data-id="{{item.id}}" bindtap="openReminderSettings" aria-label="管理提醒 {{item.title}}">提醒</button>
+          <text wx:if="{{item.reminderSummary}}" class="plan-reminder-summary">{{item.reminderSummary}}</text>
+        </view>
+        <button wx:if="{{item.canSkip}}" class="plan-skip" data-id="{{item.id}}" bindtap="skipTask">跳过本次</button>
+      </view>
+      <button class="delete-task" data-id="{{item.id}}" bindtap="removeTask" aria-label="删除计划">×</button>
+    </view>
+  </view>
+  <view wx:if="{{!hasTasks}}" class="empty-state card">{{searching ? '没有找到匹配的计划。' : '这个分类还没有计划。'}}</view>
+  <view wx:elif="{{!searching}}" class="empty-hint">一件件来，今天也会很有收获。</view>
+  <button class="primary-button add-plan" bindtap="showEditor">＋ 安排一件小事</button>
+</view>
+<view wx:if="{{restorePlan}}" class="sheet-backdrop" bindtap="closeRestorePlan" catchtouchmove="stopScroll">
+  <view class="edit-sheet reminder-plan-sheet" catchtap="stopScroll">
+    <view class="sheet-title"><text>恢复待办</text><button bindtap="closeRestorePlan" disabled="{{restoringPlan}}" aria-label="关闭恢复待办">×</button></view>
+    <text class="reminder-settings-plan">{{restorePlan.title}}</text>
+    <view class="priority-select">
+      <button class="{{restorePlan.day === 'today' ? 'selected' : ''}}" disabled="{{restoringPlan}}" data-day="today" bindtap="chooseRestoreDay">今天</button>
+      <button class="{{restorePlan.day === 'tomorrow' ? 'selected' : ''}}" disabled="{{restoringPlan}}" data-day="tomorrow" bindtap="chooseRestoreDay">明天</button>
+    </view>
+    <text class="reminder-plan-meta">{{restorePlan.date}}{{restorePlan.canChooseTime ? '' : ' · ' + restorePlan.timeLabel}}</text>
+    <block wx:if="{{restorePlan.canChooseTime}}">
+      <label wx:if="{{restorePlan.earliest}}" class="field">
+        <text class="field-label">{{restorePlan.needsTime ? '原时刻已过，请选新时间' : '计划时间'}}</text>
+        <picker mode="time" value="{{restorePlan.time}}" start="{{restorePlan.earliest}}" bindchange="chooseRestoreTime" disabled="{{restoringPlan}}">
+          <view class="field-input">{{restorePlan.time || '选择时间'}}</view>
+        </picker>
+      </label>
+      <text wx:else class="reminder-note">今天已没有可选时间，可以恢复到明天。</text>
+    </block>
+    <button class="primary-button save-plan" disabled="{{restoringPlan || (restorePlan.needsTime && !restorePlan.time)}}" bindtap="confirmRestorePlan">
+      {{restoringPlan ? '正在恢复…' : '确认恢复'}}
+    </button>
+  </view>
+</view>
+<view wx:if="{{reminderSettings && !editing}}" class="sheet-backdrop" bindtap="closeReminderSettings" catchtouchmove="stopScroll">
+  <view class="edit-sheet reminder-settings-sheet" catchtap="stopScroll">
+    <view class="sheet-title"><text>提醒</text><button bindtap="closeReminderSettings" aria-label="关闭提醒面板">×</button></view>
+    <text class="reminder-settings-plan">{{reminderSettings.title}}</text>
+    <view class="reminder-channel">
+      <text class="reminder-channel-title">手机日历</text>
+      <text class="reminder-channel-status">{{reminderSettings.calendar.label}}</text>
+      <text wx:if="{{reminderSettings.calendar.help}}" class="reminder-channel-help">{{reminderSettings.calendar.help}}</text>
+      <view wx:if="{{reminderSettings.calendar.status !== 'unavailable'}}" class="reminder-channel-actions">
+        <button wx:if="{{reminderSettings.calendar.status === 'available'}}" class="reminder-channel-button" data-id="{{reminderSettings.taskId}}" disabled="{{!!calendarAddingId}}" bindtap="addCalendar">{{calendarAddingId ? '正在添加…' : '添加到手机日历'}}</button>
+        <button wx:else class="reminder-channel-button" data-id="{{reminderSettings.taskId}}" disabled="{{!!calendarAddingId}}" bindtap="checkCalendar">{{reminderSettings.calendar.status === 'pending' ? '确认日历状态' : '管理日历'}}</button>
+      </view>
+    </view>
+    <view class="reminder-channel">
+      <text class="reminder-channel-title">微信服务通知</text>
+      <text class="reminder-channel-status">{{reminderSettings.wechat.label || '未设置'}}</text>
+      <text wx:if="{{reminderSettings.wechat.help}}" class="reminder-channel-help">{{reminderSettings.wechat.help}}</text>
+      <view wx:if="{{reminderSettings.wechat.setLabel || reminderSettings.wechat.editLabel || reminderSettings.wechat.openSettings || reminderSettings.wechat.canCancel}}" class="reminder-channel-actions">
+        <button wx:if="{{reminderSettings.wechat.setLabel}}" class="reminder-channel-button" data-id="{{reminderSettings.taskId}}" disabled="{{!!reminderBusyId}}" bindtap="enableWechatReminder">{{reminderSettings.wechat.setLabel}}</button>
+        <button wx:if="{{reminderSettings.wechat.editLabel}}" class="reminder-channel-button" data-id="{{reminderSettings.taskId}}" bindtap="editTask">{{reminderSettings.wechat.editLabel}}</button>
+        <button wx:if="{{reminderSettings.wechat.openSettings}}" class="reminder-channel-button" bindtap="openWechatAuthorization">授权设置</button>
+        <button wx:if="{{reminderSettings.wechat.canCancel}}" class="reminder-channel-button" data-id="{{reminderSettings.taskId}}" disabled="{{!!reminderBusyId}}" bindtap="clearWechatReminder">取消微信提醒</button>
+      </view>
+    </view>
+  </view>
+</view>
+<view wx:if="{{reminderPlan}}" class="sheet-backdrop" bindtap="closeReminderPlan" catchtouchmove="stopScroll">
+  <view class="edit-sheet reminder-plan-sheet" catchtap="stopScroll">
+    <view class="sheet-title"><text>计划详情</text><button bindtap="closeReminderPlan" aria-label="关闭计划详情">×</button></view>
+    <text class="reminder-plan-name">{{reminderPlan.title}}</text>
+    <view class="reminder-plan-meta">
+      <text>{{reminderPlan.dateLabel}}</text>
+      <text class="reminder-plan-status">{{reminderPlan.statusLabel}}</text>
+    </view>
+    <button wx:if="{{reminderPlan.canComplete}}" class="primary-button save-plan" disabled="{{completingReminderPlan}}" bindtap="completeReminderPlan">{{completingReminderPlan ? '正在保存…' : '标为完成'}}</button>
+  </view>
+</view>
+<view wx:if="{{editing}}" class="sheet-backdrop" bindtap="hideEditor" catchtouchmove="stopScroll">
+  <view class="edit-sheet" catchtap="stopScroll">
+    <view class="sheet-title"><text>安排一件小事</text><button bindtap="hideEditor" aria-label="关闭计划编辑">×</button></view>
+    <label class="field">
+      <text class="field-label">要做什么？</text>
+      <input class="field-input" value="{{title}}" bindinput="onTitle" placeholder="例如：给妈妈打个电话" />
+    </label>
+    <label class="field">
+      <text class="field-label">备注（可选）</text>
+      <textarea class="field-input plan-note-input" value="{{note}}" bindinput="onNote" maxlength="{{-1}}" cursor-spacing="{{24}}" fixed="{{true}}"/>
+    </label>
+    <view class="field">
+      <view class="plan-field-head">
+        <text class="field-label">计划日期（可清空）</text>
+        <button wx:if="{{taskDate}}" class="plan-field-clear" catchtap="clearDate">清空</button>
+      </view>
+      <picker mode="date" value="{{taskDate}}" bindchange="onDate"><view class="field-input">{{datePlaceholder}}</view></picker>
+    </view>
+    <view class="field">
+      <view class="plan-field-head">
+        <text class="field-label">具体时间（可选）</text>
+        <button wx:if="{{time}}" class="plan-field-clear" catchtap="clearTime">清空</button>
+      </view>
+      <picker mode="time" value="{{time}}" bindchange="onTime"><view class="field-input">{{timePlaceholder}}</view></picker>
+    </view>
+    <label wx:if="{{!editingOccurrenceOnly}}" class="field">
+      <text class="field-label">重复</text>
+      <picker range="{{repeatOptions}}" value="{{repeatIndex}}" bindchange="onRepeat"><view class="field-input">{{repeatPlaceholder}}</view></picker>
+    </label>
+    <view class="priority-select">
+      <button class="{{normalPriority ? 'selected' : ''}}" data-value="normal" bindtap="onPriority">普通 · 慢慢来</button>
+      <button class="{{highPriority ? 'selected' : ''}}" data-value="high" bindtap="onPriority">重要 · 优先完成</button>
+    </view>
+    <text wx:if="{{!editingOccurrenceOnly && repeatRule === 'none'}}" class="reminder-note">保存后可添加到手机日历。默认提前 {{calendarLeadMinutes}} 分钟提醒，临近开始时改为到点提醒。</text>
+    <text wx:elif="{{!editingOccurrenceOnly && (repeatRule === 'daily' || repeatRule === 'weekly')}}" class="reminder-note">保存后添加一次，即可按周期提醒。将「重复」设为「不重复」可停止后续待办。</text>
+    <button wx:if="{{editId}}" class="plan-edit-reminder" bindtap="openEditorReminderSettings">管理提醒（日历 / 微信通知） ›</button>
+    <button class="primary-button save-plan" disabled="{{savingTask}}" bindtap="saveTask">{{savingTask ? '正在保存…' : '保存计划'}}</button>
+  </view>
+</view>
